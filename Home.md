@@ -18,7 +18,9 @@ Request: http://localhost:8080/customer/all
 Response: 
 
 [
+
   {
+
     "id": "57b080e33019a50c14e6a317",  
 
     "referenceNumber": "123",  
@@ -80,6 +82,7 @@ Response:
     "lastName": "Smith"
 
   }
+
 ]
 
 > Get customers by id
