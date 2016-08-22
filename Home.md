@@ -1,313 +1,44 @@
-Customer REST API:
 
-The below REST URL's can be used to fetch the customers from the kasse engine.
-All the queries to the engine looks for customer that matches (contains) the parameter.
+POS Cash system Engine
+====================
+This project describes a kasse engine for POS software deployment. Kasse engine can be connected using the REST API making it more flexible for client application.
+As kasse engine uses REST end point connection, the client application can be of any type starting from web application, desktop application and to any mobile device based applications.
 
-Example: http://localhost:8080/customer/firstName?firstName=Alice
+[Kasse-engine]
 
-When the above url is executed, the engine looks for all the customers who has the firstname that contains "alice".
+### Java version required
+- Java 8
 
-GET Requests:
+### Development Framework used:
+- Spring Boot
+- Spring data
+- MongoDB
+- REST services
 
-> Get All the customers
+### Testing frameworks:
+- JUnit 4
+- MockMvc
+- Mockito
 
-Example:
+How to use this project:
+### Software Requirements:
+- Eclipse [Can be downloaded from www.eclipse.org]
+- MongoDB [Can be downloaded from www.mongodb.com]
 
-Request: http://localhost:8080/customer/all
+Usage steps
 
-Response: 
+1. Download and install Java, eclipse and Mongodb.
 
-[
+2. Start the mongoDb server (mongod.exe) by getting into the installation location [....MongoDB\Server\3.2\bin].
 
-  {
+Note: By default mongodb server runs on port 27017 and it is configured in the mongo-repository-context.xml in the project.
 
-    "id": "57b080e33019a50c14e6a317",  
+3. Clone the project.
 
-    "referenceNumber": "123",  
+4. Import the project onto eclipse by importing it as a Maven Project.
 
-    "telephoneNumber": "12345",
+5. Check the test cases and enjoy!!!
 
-    "email": "kasse@dev.com",
+Contributions are most welcome :)
 
-    "street": "Deutscher stasse",
-
-    "doorNumber": "56",
-
-    "bellName": "Deutscher",
-
-    "zipcode": "956856",
-
-    "landmark": "Berlin wall",
-
-    "companyName": "Kasse GmbH",
-
-    "area": "Berlin Sued",
-
-    "secondaryTelephone": "54859",
-
-    "firstName": "Alice",
-
-    "lastName": "Smith"
-
-  },
-
-  {
-
-    "id": "57b080e33019a50c14e6a318",
-
-    "referenceNumber": "5432",
-
-    "telephoneNumber": "857485",
-
-    "email": "bob@dev.com",
-
-    "street": "Barcelona street",
-
-    "doorNumber": "98",
-
-    "bellName": "Spaniard",
-
-    "zipcode": "85749",
-
-    "landmark": "Barcelona",
-
-    "companyName": "Spaniard GmbH",
-
-    "area": "Spain city",
-
-    "secondaryTelephone": "8574962",
-
-    "firstName": "Bob",
-
-    "lastName": "Smith"
-
-  }
-
-]
-
-> Get customers by id
-
-Request: http://localhost:8080/customer/id?id=57b080e33019a50c14e6a317
-
-Response:
-
-{
-
-    "id": "57b080e33019a50c14e6a317",
-
-    "referenceNumber": "123",
-
-    "telephoneNumber": "12345",
-
-    "email": "kasse@dev.com",
-
-    "street": "Deutscher stasse",
-
-    "doorNumber": "56",
-
-    "bellName": "Deutscher",
-
-    "zipcode": "956856",
-
-    "landmark": "Berlin wall",
-
-    "companyName": "Kasse GmbH",
-
-    "area": "Berlin Sued",
-
-    "secondaryTelephone": "54859",
-
-    "firstName": "Alice",
-
-    "lastName": "Smith"
-
-}
-
-> GET customers by first name:
-
-Request: http://localhost:8080/customer/firstName?firstName=Alice
-
-Response:
-
-{
-
-    "id": "57b080e33019a50c14e6a317",
-
-    "referenceNumber": "123",
-
-    "telephoneNumber": "12345",
-
-    "email": "kasse@dev.com",
-
-    "street": "Deutscher stasse",
-
-    "doorNumber": "56",
-
-    "bellName": "Deutscher",
-
-    "zipcode": "956856",
-
-    "landmark": "Berlin wall",
-
-    "companyName": "Kasse GmbH",
-
-    "area": "Berlin Sued",
-
-    "secondaryTelephone": "54859",
-
-    "firstName": "Alice",
-
-    "lastName": "Smith"
-
-}
-
-> GET customers by last name:
-
-Request: http://localhost:8080/customer/firstName?lastName=Smith
-
-Response:
-
-{
-
-    "id": "57b080e33019a50c14e6a317",
-
-    "referenceNumber": "123",
-
-    "telephoneNumber": "12345",
-
-    "email": "kasse@dev.com",
-
-    "street": "Deutscher stasse",
-
-    "doorNumber": "56",
-
-    "bellName": "Deutscher",
-
-    "zipcode": "956856",
-
-    "landmark": "Berlin wall",
-
-    "companyName": "Kasse GmbH",
-
-    "area": "Berlin Sued",
-
-    "secondaryTelephone": "54859",
-
-    "firstName": "Alice",
-
-    "lastName": "Smith"
-}
-
-> GET customers by street:
-
-Request: http://localhost:8080/customer/street?street=Deutscher
-
-Response:
-
-{
-
-    "id": "57b080e33019a50c14e6a317",
-
-    "referenceNumber": "123",
-
-    "telephoneNumber": "12345",
-
-    "email": "kasse@dev.com",
-
-    "street": "Deutscher stasse",
-
-    "doorNumber": "56",
-
-    "bellName": "Deutscher",
-
-    "zipcode": "956856",
-
-    "landmark": "Berlin wall",
-
-    "companyName": "Kasse GmbH",
-
-    "area": "Berlin Sued",
-
-    "secondaryTelephone": "54859",
-
-    "firstName": "Alice",
-
-    "lastName": "Smith"
-
-  }
-
-> GET customers by telephone number:
-
-Request: http://localhost:8080/customer/telephoneNumber?telephoneNumber=123
-
-Response:
-{
-
-    "id": "57b080e33019a50c14e6a317",
-
-    "referenceNumber": "123",
-
-    "telephoneNumber": "12345",
-
-    "email": "kasse@dev.com",
-
-    "street": "Deutscher stasse",
-
-    "doorNumber": "56",
-
-    "bellName": "Deutscher",
-
-    "zipcode": "956856",
-
-    "landmark": "Berlin wall",
-
-    "companyName": "Kasse GmbH",
-
-    "area": "Berlin Sued",
-
-    "secondaryTelephone": "54859",
-
-    "firstName": "Alice",
-
-    "lastName": "Smith"
-
-}
-
-> GET customers by postal code:
-
-Request: http://localhost:8080/customer/zipcode?zipcode=685
-
-Response:
-
-{
-
-    "id": "57b080e33019a50c14e6a317",
-
-    "referenceNumber": "123",
-
-    "telephoneNumber": "12345",
-
-    "email": "kasse@dev.com",
-
-    "street": "Deutscher stasse",
-
-    "doorNumber": "56",
-
-    "bellName": "Deutscher",
-
-    "zipcode": "956856",
-
-    "landmark": "Berlin wall",
-
-    "companyName": "Kasse GmbH",
-
-    "area": "Berlin Sued",
-
-    "secondaryTelephone": "54859",
-
-    "firstName": "Alice",
-
-    "lastName": "Smith"
-
-}
-
+[Kasse-engine]: img/KasseEngine.png
