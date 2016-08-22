@@ -12,9 +12,11 @@ GET Requests:
 > Get All the customers
 
 Example:
+
 Request: http://localhost:8080/customer/all
 
 Response: 
+
 [
   {
     "id": "57b080e33019a50c14e6a317",  
@@ -85,6 +87,7 @@ Response:
 Request: http://localhost:8080/customer/id?id=57b080e33019a50c14e6a317
 
 Response:
+
 {
 
     "id": "57b080e33019a50c14e6a317",
@@ -118,9 +121,11 @@ Response:
 }
 
 > GET customers by first name:
+
 Request: http://localhost:8080/customer/firstName?firstName=Alice
 
 Response:
+
 {
 
     "id": "57b080e33019a50c14e6a317",
@@ -154,9 +159,11 @@ Response:
 }
 
 > GET customers by last name:
+
 Request: http://localhost:8080/customer/firstName?lastName=Smith
 
 Response:
+
 {
 
     "id": "57b080e33019a50c14e6a317",
@@ -189,9 +196,11 @@ Response:
 }
 
 > GET customers by street:
+
 Request: http://localhost:8080/customer/street?street=Deutscher
 
 Response:
+
 {
 
     "id": "57b080e33019a50c14e6a317",
@@ -225,6 +234,7 @@ Response:
   }
 
 > GET customers by telephone number:
+
 Request: http://localhost:8080/customer/telephoneNumber?telephoneNumber=123
 
 Response:
@@ -261,9 +271,11 @@ Response:
 }
 
 > GET customers by postal code:
+
 Request: http://localhost:8080/customer/zipcode?zipcode=685
 
 Response:
+
 {
 
     "id": "57b080e33019a50c14e6a317",
