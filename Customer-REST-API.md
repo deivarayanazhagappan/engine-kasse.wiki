@@ -1,4 +1,4 @@
-Customer REST API:
+# Customer REST API:
 
 The below REST URL's can be used to fetch the customers from the kasse engine.
 All the queries to the engine looks for customer that matches (contains) the parameter.
@@ -7,7 +7,7 @@ Example: http://localhost:8080/customer/firstName?firstName=Alice
 
 When the above url is executed, the engine looks for all the customers who has the firstname that contains "alice".
 
-GET Requests:
+## GET Requests:
 
 > Get All the customers
 
